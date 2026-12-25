@@ -1,0 +1,11 @@
+# Runtime libraries (keep aligned with pyproject.toml).
+langchain==0.3.21
+langchain-openai==0.3.10
+openai==1.68.2
+pandas==2.2.3
+numpy==2.2.4
+scikit-learn==1.6.1
+python-dotenv>=1,<2
+
+# Install the local package so `python -m datawizard` and `datawizard` work.
+-e .

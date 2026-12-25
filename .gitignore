@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+data/*.csv
+
+# Local system and packaging output.
+.DS_Store
+build/
+dist/

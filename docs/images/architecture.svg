@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1570" viewBox="0 0 1800 1570"><rect width="1800" height="1570" fill="#f3f6fb"/>
+<text x="55" y="68" font-family="Arial,sans-serif" font-size="38" fill="#142d52" font-weight="700">DataWizard | Architecture and tool communication</text>
+<text x="55" y="108" font-family="Arial,sans-serif" font-size="23" fill="#24344d" font-weight="400">Application classes are marked CLASS; orchestration is implemented as functions in modules.</text>
+<text x="55" y="159" font-family="Arial,sans-serif" font-size="23" fill="#255cc5" font-weight="700">01   COMPOSITION AND COMMAND PATHS</text>
+<rect x="55" y="184" width="485" height="142" rx="16" fill="#eaf1ff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="77" y="226" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">CLASS  Settings  |  config.py</text>
+<text x="77" y="263" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">from_env(): read and validate settings</text>
+<text x="77" y="293" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">create_model(): build ChatOpenAI</text>
+<rect x="650" y="184" width="500" height="142" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="672" y="226" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">ENTRY POINT  cli.main()</text>
+<text x="672" y="263" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Create one DatasetStore per invocation</text>
+<text x="672" y="293" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Select command and orchestration mode</text>
+<rect x="1260" y="184" width="485" height="142" rx="16" fill="#f1ecff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1282" y="226" font-family="Arial,sans-serif" font-size="25" fill="#7042a5" font-weight="700">LIBRARY CLASS  ChatOpenAI</text>
+<text x="1282" y="263" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Created only for ask / summarize</text>
+<text x="1282" y="293" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Invoked by the agent or LCEL chain</text>
+<path d="M 540 249 L 650 249" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="650,249 638.2941876694152,254.654551943446 638.2941876694152,243.345448056554" fill="#73849d"/>
+<path d="M 1150 249 L 1260 249" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="1260,249 1248.2941876694151,254.654551943446 1248.2941876694151,243.345448056554" fill="#73849d"/>
+<path d="M 900 326 L 325 380" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="325,380 336.1258208761186,373.27570748461045 337.18324043730047,384.535267626825" fill="#73849d"/>
+<path d="M 900 326 L 900 380" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="900,380 894.345448056554,368.2941876694152 905.654551943446,368.2941876694152" fill="#73849d"/>
+<path d="M 900 326 L 1475 380" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="1475,380 1462.8167595626994,384.535267626825 1463.8741791238815,373.27570748461045" fill="#73849d"/>
+<rect x="55" y="380" width="540" height="200" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="77" y="422" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">LOCAL  list / inspect / evaluate</text>
+<text x="77" y="459" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">CLI calls DatasetStore directly</text>
+<text x="77" y="489" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">evaluate() uses training_data()</text>
+<text x="77" y="519" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">scikit-learn computes holdout metrics</text>
+<text x="77" y="549" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">download: separate public CSV fetcher</text>
+<rect x="630" y="380" width="540" height="200" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="652" y="422" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">LCEL  summarize</text>
+<text x="652" y="459" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">create_summary_chain(model, store)</text>
+<text x="652" y="489" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">DatasetStore.summary() supplies context</text>
+<text x="652" y="519" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">prepare | prompt | model | parser</text>
+<text x="652" y="549" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">A fixed sequence of processing steps</text>
+<rect x="1205" y="380" width="540" height="200" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1227" y="422" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">AGENT  ask</text>
+<text x="1227" y="459" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">run_executor() OR run_manual()</text>
+<text x="1227" y="489" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">build_tools(store): six @tool functions</text>
+<text x="1227" y="519" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Tools call DatasetStore or evaluate()</text>
+<text x="1227" y="549" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Model requests calls; Python runs them</text>
+<path d="M 325 580 L 900 645" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="900,645 887.7331068997396,649.3038742624271 889.0034364437552,638.0663436807505" fill="#73849d"/>
+<path d="M 900 580 L 900 645" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="900,645 894.345448056554,633.2941876694152 905.654551943446,633.2941876694152" fill="#73849d"/>
+<path d="M 1475 580 L 900 645" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="900,645 910.9965635562448,638.0663436807505 912.2668931002604,649.3038742624271" fill="#73849d"/>
+<rect x="380" y="645" width="1040" height="168" rx="16" fill="#e8f6f0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="402" y="687" font-family="Arial,sans-serif" font-size="25" fill="#197052" font-weight="700">CLASS  DatasetStore  |  datasets.py</text>
+<text x="402" y="724" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Shared instance: list_files / load / preload / summary / inspect / training_data</text>
+<text x="402" y="754" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Resolved CSV paths + file size checks + DataFrame cache</text>
+<text x="402" y="784" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">evaluate() receives this same store; preprocessing is fitted on training data.</text>
+<path d="M 900 813 L 900 855" stroke="#73849d" stroke-width="3" fill="none"/><polygon points="900,855 894.345448056554,843.2941876694152 905.654551943446,843.2941876694152" fill="#73849d"/>
+<rect x="590" y="855" width="620" height="97" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="612" y="897" font-family="Arial,sans-serif" font-size="25" fill="#255cc5" font-weight="700">LOCAL DATA  data/*.csv</text>
+<text x="612" y="934" font-family="Arial,sans-serif" font-size="22" fill="#24344d" font-weight="400">Read by pandas; cache lasts for one CLI invocation.</text>
+<text x="55" y="1018" font-family="Arial,sans-serif" font-size="23" fill="#255cc5" font-weight="700">02   MANUAL TOOL-CALLING EXAMPLE: LIST CSV FILES</text>
+<text x="75" y="1063" font-family="Arial,sans-serif" font-size="23" fill="#142d52" font-weight="700">run_manual()</text>
+<path d="M 200 1085 V 1480" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="525" y="1063" font-family="Arial,sans-serif" font-size="23" fill="#142d52" font-weight="700">ChatOpenAI</text>
+<path d="M 650 1085 V 1480" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="985" y="1063" font-family="Arial,sans-serif" font-size="23" fill="#142d52" font-weight="700">@tool list_csv_files</text>
+<path d="M 1110 1085 V 1480" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="1455" y="1063" font-family="Arial,sans-serif" font-size="23" fill="#142d52" font-weight="700">DatasetStore</text>
+<path d="M 1580 1085 V 1480" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M 200 1120 L 650 1120" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="650,1120 638.2941876694152,1125.654551943446 638.2941876694152,1114.345448056554" fill="#255cc5"/>
+<text x="215" y="1111" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">1. bind_tools + invoke(question)</text>
+<path d="M 650 1180 L 200 1180" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="200,1180 211.7058123305848,1174.345448056554 211.7058123305848,1185.654551943446" fill="#255cc5"/>
+<text x="215" y="1171" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">2. AIMessage.tool_calls (name, args, id)</text>
+<path d="M 200 1240 L 1110 1240" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="1110,1240 1098.2941876694151,1245.654551943446 1098.2941876694151,1234.345448056554" fill="#255cc5"/>
+<text x="215" y="1231" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">3. selected.invoke(args)</text>
+<path d="M 1110 1300 L 1580 1300" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="1580,1300 1568.2941876694151,1305.654551943446 1568.2941876694151,1294.345448056554" fill="#255cc5"/>
+<text x="1125" y="1291" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">4. store.list_files()</text>
+<path d="M 1580 1360 L 200 1360" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="200,1360 211.7058123305848,1354.345448056554 211.7058123305848,1365.654551943446" fill="#255cc5"/>
+<text x="215" y="1351" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">5. CSV filenames returned through the tool</text>
+<path d="M 200 1420 L 650 1420" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="650,1420 638.2941876694152,1425.654551943446 638.2941876694152,1414.345448056554" fill="#255cc5"/>
+<text x="215" y="1411" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">6. invoke(messages + ToolMessage with matching id)</text>
+<path d="M 650 1480 L 200 1480" stroke="#255cc5" stroke-width="3" fill="none"/><polygon points="200,1480 211.7058123305848,1474.345448056554 211.7058123305848,1485.654551943446" fill="#255cc5"/>
+<text x="215" y="1471" font-family="Arial,sans-serif" font-size="20" fill="#24344d" font-weight="400">7. Final answer when no tool_calls remain</text>
+<text x="55" y="1541" font-family="Arial,sans-serif" font-size="21" fill="#536782" font-weight="400">Patterns: facade-style data access | tool factory | dependency injection | execution strategy | LCEL pipeline</text>
+</svg>
