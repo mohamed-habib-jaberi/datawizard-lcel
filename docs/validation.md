@@ -53,4 +53,4 @@ Only `OPENAI_MODEL=gpt-5.4-mini` was set in the local, ignored `.env`; the crede
 - Ruff lint and formatting passed for `src` and `tests`.
 - Browser checks at `http://127.0.0.1:7860`: initial metadata/preview rendering, the missing-target error, and a real local classification evaluation returning accuracy `0.956140350877193`.
 - The LCEL question button was tested against the real provider. It displayed the sanitized API-credit-exhausted error. No successful live LCEL or agent response is claimed; offline scripted tests remain separate evidence.
-- Saved a browser screenshot in `docs/images/interface.jpg` and documented optional installation and launch commands in the README and usage guide.
+- Documented optional installation and launch commands in the README and usage guide. The interface screenshot at `docs/images/interface.png` was subsequently replaced with the project owner's supplied desktop capture on 25 December 2026.

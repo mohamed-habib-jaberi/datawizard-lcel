@@ -91,9 +91,11 @@ Open [http://127.0.0.1:7860](http://127.0.0.1:7860). The server binds to loopbac
 3. Enter **target** in **Target column** and keep **classification** selected.
 4. Click **Run evaluation** and read **Measured results**.
 
-The screenshot below was captured from the running Gradio interface on 25 December 2026. It shows a local evaluation with **455 training rows**, **114 test rows**, and **accuracy 0.956140350877193 (95.61%)**, using seed 42. This result is measured locally and does not require API credit. It is a single holdout baseline, not a cross-validation result.
+The screenshot below was supplied by the project owner on 25 December 2026 and shows the Gradio interface. It shows a local evaluation with **455 training rows**, **114 test rows**, and **accuracy 0.956140350877193 (95.61%)**, using seed 42. This result is measured locally and does not require API credit. It is a single holdout baseline, not a cross-validation result.
 
-![Actual Gradio classification result: 455 training rows, 114 test rows, and 95.61 percent accuracy](docs/images/interface.jpg)
+![Actual Gradio classification result: 455 training rows, 114 test rows, and 95.61 percent accuracy](docs/images/interface.png)
+
+The displayed results are from the last completed classification run. Changing the task selector alone does not rerun evaluation.
 
 Add your own CSV files directly to `data/`, then click **Refresh datasets**. Inspect their columns before choosing the target.
 
